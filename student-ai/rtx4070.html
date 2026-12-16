@@ -1,0 +1,134 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Local AI · RTX 4070 Super</title><style>*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:#f5f5f7;color:#1d1d1f;font:15px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}header{position:sticky;top:0;z-index:5;background:#f5f5f7ed;backdrop-filter:blur(18px);border-bottom:1px solid #dcdce0}nav{max-width:1100px;margin:auto;padding:14px 24px;display:flex;justify-content:space-between;align-items:center;gap:12px}nav strong{letter-spacing:-.035em}main{max-width:1100px;margin:auto;padding:55px 24px 60px}.hero{max-width:740px;margin:0 0 28px}.eyebrow{font-size:11px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:#606067}h1{font-size:clamp(40px,7vw,74px);line-height:1.02;letter-spacing:-.075em;margin:12px 0 16px}h1 span{color:#77777f}.hero p{font-size:19px;color:#62626b;margin:0}.specs{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:25px 0}.spec{background:white;border:1px solid #dedee3;border-radius:18px;padding:18px}.spec strong{display:block;letter-spacing:-.04em;font-size:clamp(16px,2.4vw,26px)}.spec small{color:#62626b}.layout{display:grid;grid-template-columns:220px minmax(0,1fr);gap:22px;align-items:start}aside{position:sticky;top:77px;background:white;border:1px solid #dedee3;border-radius:18px;padding:18px;max-height:calc(100vh - 94px);overflow:auto}.meter{height:5px;background:#e5e5e9;border-radius:5px;overflow:hidden;margin:12px 0}.meter i{height:100%;display:block;background:#0071e3;width:0;transition:width .2s}aside a{display:block;text-decoration:none;color:#62626b;font-size:12px;padding:6px 0}aside a.done{color:#247346}article,.note{background:white;border:1px solid #dedee3;border-radius:20px;padding:22px;margin-bottom:14px;scroll-margin-top:78px}.heading{display:flex;align-items:flex-start;gap:12px}.number{font:600 12px/32px ui-monospace,monospace;min-width:32px;text-align:center;background:#f2f2f5;border-radius:10px;color:#56565e}h2{margin:0;font-size:23px;line-height:1.2;letter-spacing:-.045em}.sub{font-size:12px;color:#62626b}p{margin:13px 0;color:#62626b}.terminal{border:1px solid #dcdce0;border-radius:12px;overflow:hidden;background:#f3f3f6}.bar{display:flex;align-items:center;justify-content:space-between;padding:8px 12px;border-bottom:1px solid #dcdce0;gap:8px}button{cursor:pointer;border:1px solid #d5d5db;border-radius:9px;background:white;color:#1d1d1f;font:600 12px/1.4 inherit;padding:7px 12px;font-family:inherit;font-weight:600;font-size:12px}button:hover{background:#e8e8ed}button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #0071e3;outline-offset:3px}pre{white-space:pre-wrap;overflow-wrap:anywhere;overflow:auto;max-height:460px;margin:0;padding:15px;font:13px/1.6 ui-monospace,SFMono-Regular,Consolas,monospace}code{font-family:inherit}.check{color:#237246;font-size:13px;margin:12px 0}.done-label{display:flex;gap:9px;align-items:center;color:#62626b;font-size:13px}input{accent-color:#0071e3;width:17px;height:17px}a{color:#0066cc}footer{border-top:1px solid #dcdce0;padding:18px 0;color:#62626b;font-size:12px}footer a{display:inline-block;margin:6px 12px 0 0}.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);padding:10px 18px;background:#1d1d1f;color:white;border-radius:100px;font-size:13px;opacity:0;pointer-events:none;transition:opacity .2s;z-index:10}.toast.show{opacity:1}@media(max-width:760px){main{padding:32px 14px}nav{padding:12px 14px}.layout{display:block}aside{position:static;max-height:none;margin-bottom:14px}aside .toc{display:none}.specs{gap:7px}.spec{padding:12px}.spec small{font-size:11px}article,.note{padding:16px;border-radius:16px}h2{font-size:20px}pre{font-size:12px}}@media(prefers-color-scheme:dark){body{background:#111113;color:#f5f5f7}header{background:#111113ef;border-color:#39393d}aside,article,.note,.spec{background:#1c1c1e;border-color:#39393d}.terminal,.number{background:#252528;border-color:#39393d;color:#f5f5f7}.bar,footer{border-color:#39393d}button{background:#29292d;color:#f5f5f7;border-color:#454549}button:hover{background:#36363a}p,.sub,.hero p,.spec small,aside a,.done-label,footer,.eyebrow{color:#b0b0b8}h1 span{color:#a1a1aa}.check,aside a.done{color:#91d8a6}a{color:#80bdff}.meter{background:#39393d}.toast{background:#eee;color:#111}}@media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;scroll-behavior:auto!important}}</style></head><body><header><nav><strong>Local AI / OmniBridge</strong><button type="button" id="reset">Reset progress</button></nav></header><main><section class="hero"><div class="eyebrow">Workstation setup</div><h1>Your PC.<br><span>Your AI.</span></h1><p>WSL 2 · MiMo V2.6 · Ollama · LabVIEW MCP</p></section><section class="specs"><div class="spec"><strong>Ryzen 5 7600X</strong><small>Processor</small></div><div class="spec"><strong>RTX 4070 Super</strong><small>12 GB VRAM</small></div><div class="spec"><strong>32 GB DDR5</strong><small>System memory</small></div></section><div class="layout"><aside><strong>Setup progress</strong><div class="meter" role="progressbar" aria-label="Setup progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i></i></div><div id="progress" class="sub" aria-live="polite"></div><div class="toc"><a href="#step-1">01. Install WSL 2</a><a href="#step-2">02. Open Ubuntu</a><a href="#step-3">03. Prepare the workspace</a><a href="#step-4">04. Install Ollama</a><a href="#step-5">05. Start Ollama</a><a href="#step-6">06. Install the coding model</a><a href="#step-7">07. Verify local inference</a><a href="#step-8">08. Install LabVIEW OmniBridge</a><a href="#step-9">09. Test the bridge</a><a href="#step-10">10. Create the MCP acceptance test</a><a href="#step-11">11. Verify MCP and AI integration</a><a href="#step-12">12. Open Browser Studio</a><a href="#step-13">13. Check the simulator server</a><a href="#step-14">14. Restart the workspace</a></div></aside><section aria-label="Setup instructions"><article id="step-1"><div class="heading"><span class="number">01</span><div><h2>Install WSL 2</h2><span class="sub">Windows PowerShell · Administrator</span></div></div><p>Run once. Restart Windows if prompted. If Ubuntu is already installed, proceed to step 2.</p><div class="terminal"><div class="bar"><span class="sub">Windows PowerShell · Administrator</span><button type="button" class="copy" aria-label="Copy Install WSL 2 commands">Copy</button></div><pre><code>wsl --install -d Ubuntu</code></pre></div><p class="check"><strong>Check:</strong> Ubuntu installation starts successfully.</p><label class="done-label"><input type="checkbox" data-step="1">Verified on my PC</label></article><article id="step-2"><div class="heading"><span class="number">02</span><div><h2>Open Ubuntu</h2><span class="sub">Windows PowerShell</span></div></div><p>After restarting, run these commands. Ubuntu must show VERSION 2. Create a Linux username and password on first launch.</p><div class="terminal"><div class="bar"><span class="sub">Windows PowerShell</span><button type="button" class="copy" aria-label="Copy Open Ubuntu commands">Copy</button></div><pre><code>wsl --update
+wsl --list --verbose
+wsl -d Ubuntu</code></pre></div><p class="check"><strong>Check:</strong> The prompt changes to the Ubuntu shell. If Ubuntu shows version 1, run wsl --set-version Ubuntu 2 from PowerShell before opening it.</p><label class="done-label"><input type="checkbox" data-step="2">Verified on my PC</label></article><article id="step-3"><div class="heading"><span class="number">03</span><div><h2>Prepare the workspace</h2><span class="sub">Ubuntu · Bash</span></div></div><p>All remaining Bash blocks run inside Ubuntu. Keep at least 35 GB free on the Windows drive containing WSL.</p><div class="terminal"><div class="bar"><span class="sub">Ubuntu · Bash</span><button type="button" class="copy" aria-label="Copy Prepare the workspace commands">Copy</button></div><pre><code>sudo apt update
+sudo apt install -y curl git ca-certificates python3 python3-venv python3-pip jq zstd
+mkdir -p ~/AI-Workspace
+cd ~/AI-Workspace
+python3 --version
+nvidia-smi</code></pre></div><p class="check"><strong>Check:</strong> Python is available and NVIDIA reports the RTX 4070 SUPER with roughly 12 GB VRAM. If nvidia-smi fails, update the Windows NVIDIA driver and restart WSL; do not install a Linux display driver inside WSL.</p><label class="done-label"><input type="checkbox" data-step="3">Verified on my PC</label></article><article id="step-4"><div class="heading"><span class="number">04</span><div><h2>Install Ollama</h2><span class="sub">Ubuntu · Bash</span></div></div><p>Download the official installer and execute it.</p><div class="terminal"><div class="bar"><span class="sub">Ubuntu · Bash</span><button type="button" class="copy" aria-label="Copy Install Ollama commands">Copy</button></div><pre><code>curl -fsSL https://ollama.com/install.sh -o /tmp/ollama-install.sh &amp;&amp; sh /tmp/ollama-install.sh
+ollama --version</code></pre></div><p class="check"><strong>Check:</strong> Ollama prints its version.</p><label class="done-label"><input type="checkbox" data-step="4">Verified on my PC</label></article><article id="step-5"><div class="heading"><span class="number">05</span><div><h2>Start Ollama</h2><span class="sub">Ubuntu · Bash</span></div></div><p>Use the local server only. If systemctl is unavailable, run ollama serve in a separate Ubuntu terminal and leave it open.</p><div class="terminal"><div class="bar"><span class="sub">Ubuntu · Bash</span><button type="button" class="copy" aria-label="Copy Start Ollama commands">Copy</button></div><pre><code>sudo systemctl start ollama
+curl -fsS http://127.0.0.1:11434/api/tags | jq</code></pre></div><p class="check"><strong>Check:</strong> The API returns JSON. No public endpoint or API key is needed.</p><label class="done-label"><input type="checkbox" data-step="5">Verified on my PC</label></article><article id="step-6"><div class="heading"><span class="number">06</span><div><h2>Install the coding model</h2><span class="sub">Ubuntu · Bash</span></div></div><p>MiMo V2.6 9B is the selected starting model for coding and tool calls on this PC. Its listed download size is about 6.6–8.7 GB; runtime memory depends on context and quantization.</p><div class="terminal"><div class="bar"><span class="sub">Ubuntu · Bash</span><button type="button" class="copy" aria-label="Copy Install the coding model commands">Copy</button></div><pre><code>ollama pull mimo-v2.6:9b
+ollama show mimo-v2.6:9b
+ollama list</code></pre></div><p class="check"><strong>Check:</strong> The installed model appears in the list; verify that its capabilities include tools.</p><label class="done-label"><input type="checkbox" data-step="6">Verified on my PC</label></article><article id="step-7"><div class="heading"><span class="number">07</span><div><h2>Verify local inference</h2><span class="sub">Ubuntu · Bash</span></div></div><p>Use a modest 4096-token context initially to preserve GPU memory.</p><div class="terminal"><div class="bar"><span class="sub">Ubuntu · Bash</span><button type="button" class="copy" aria-label="Copy Verify local inference commands">Copy</button></div><pre><code>curl -fsS http://127.0.0.1:11434/api/chat \
+  -H &#x27;Content-Type: application/json&#x27; \
+  -d &#x27;{&quot;model&quot;:&quot;mimo-v2.6:9b&quot;,&quot;messages&quot;:[{&quot;role&quot;:&quot;user&quot;,&quot;content&quot;:&quot;Calculate 12.5 times 2 plus 5. Return the number.&quot;}],&quot;stream&quot;:false,&quot;options&quot;:{&quot;num_ctx&quot;:4096}}&#x27; \
+  | jq -r &#x27;.message.content&#x27;
+ollama ps</code></pre></div><p class="check"><strong>Check:</strong> The answer is 30. Inspect PROCESSOR in ollama ps: ideally 100% GPU; partial CPU offload can work but is slower.</p><label class="done-label"><input type="checkbox" data-step="7">Verified on my PC</label></article><article id="step-8"><div class="heading"><span class="number">08</span><div><h2>Install LabVIEW OmniBridge</h2><span class="sub">Ubuntu · Bash</span></div></div><p>Install the bridge in an isolated Python environment. This also works if the repository was cloned previously.</p><div class="terminal"><div class="bar"><span class="sub">Ubuntu · Bash</span><button type="button" class="copy" aria-label="Copy Install LabVIEW OmniBridge commands">Copy</button></div><pre><code>cd ~/AI-Workspace
+if [ ! -d LabVIEW-OmniBridge ]; then
+  git clone https://github.com/dileep12072024-sudo/LabVIEW-OmniBridge.git
+fi
+cd LabVIEW-OmniBridge
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install --upgrade pip setuptools wheel
+python -m pip install &#x27;mcp&gt;=1,&lt;2&#x27; -e &#x27;.[dev]&#x27;
+python -m pip check
+lvbridge --help</code></pre></div><p class="check"><strong>Check:</strong> Dependency check passes and the lvbridge CLI displays its available commands.</p><label class="done-label"><input type="checkbox" data-step="8">Verified on my PC</label></article><article id="step-9"><div class="heading"><span class="number">09</span><div><h2>Test the bridge</h2><span class="sub">Ubuntu · Bash</span></div></div><p>Use the simulator backend; NI LabVIEW is not required for this stage.</p><div class="terminal"><div class="bar"><span class="sub">Ubuntu · Bash</span><button type="button" class="copy" aria-label="Copy Test the bridge commands">Copy</button></div><pre><code>cd ~/AI-Workspace/LabVIEW-OmniBridge
+source .venv/bin/activate
+python -m unittest discover -s tests -v
+lvbridge call lv_status &#x27;{}&#x27; --backend simulator</code></pre></div><p class="check"><strong>Check:</strong> The unit tests report OK and the status identifies simulator mode.</p><label class="done-label"><input type="checkbox" data-step="9">Verified on my PC</label></article><article id="step-10"><div class="heading"><span class="number">10</span><div><h2>Create the MCP acceptance test</h2><span class="sub">Ubuntu · Bash</span></div></div><p>Copy the entire block. It writes a Python test that checks the protocol, builds a calibration circuit, and optionally requires a real model-generated tool call.</p><div class="terminal"><div class="bar"><span class="sub">Ubuntu · Bash</span><button type="button" class="copy" aria-label="Copy Create the MCP acceptance test commands">Copy</button></div><pre><code>cd ~/AI-Workspace/LabVIEW-OmniBridge
+source .venv/bin/activate
+cat &gt; mcp_check.py &lt;&lt;&#x27;PY&#x27;
+import asyncio
+import json
+import os
+import sys
+import urllib.request
+from pathlib import Path
+from mcp import ClientSession, StdioServerParameters
+from mcp.client.stdio import stdio_client
+
+MODEL = os.environ.get(&quot;LOCAL_MODEL&quot;, &quot;mimo-v2.6:9b&quot;)
+REPORT = Path(&quot;mcp-report.json&quot;)
+
+def chat(messages, tools=None):
+    payload = {&quot;model&quot;: MODEL, &quot;messages&quot;: messages, &quot;stream&quot;: False,
+               &quot;options&quot;: {&quot;num_ctx&quot;: 4096, &quot;temperature&quot;: 0}}
+    if tools is not None:
+        payload[&quot;tools&quot;] = tools
+    request = urllib.request.Request(
+        &quot;http://127.0.0.1:11434/api/chat&quot;,
+        data=json.dumps(payload).encode(),
+        headers={&quot;Content-Type&quot;: &quot;application/json&quot;})
+    with urllib.request.urlopen(request, timeout=600) as response:
+        return json.load(response)[&quot;message&quot;]
+
+async def main():
+    REPORT.unlink(missing_ok=True)
+    params = StdioServerParameters(
+        command=str(Path(sys.executable).parent / &quot;lvbridge&quot;),
+        args=[&quot;serve&quot;, &quot;--mode&quot;, &quot;mcp-stdio&quot;, &quot;--backend&quot;, &quot;simulator&quot;])
+    async with stdio_client(params) as (reader, writer):
+        async with ClientSession(reader, writer) as session:
+            await session.initialize()
+            tools = (await session.list_tools()).tools
+            names = {tool.name for tool in tools}
+            required = {&quot;lv_status&quot;, &quot;lv_build_graph&quot;, &quot;lv_run_and_read&quot;}
+            assert required &lt;= names, names
+            print(&quot;PASS: MCP connected; tools:&quot;, len(names), flush=True)
+
+            async def call(name, arguments):
+                result = await session.call_tool(name, arguments)
+                assert not result.isError, result
+                data = json.loads(result.content[0].text)
+                assert data.get(&quot;ok&quot;, True), data
+                return data
+
+            status = await call(&quot;lv_status&quot;, {})
+            print(json.dumps(status, indent=2))
+            plan = json.loads(Path(&quot;samples/calibration_demo.lvbridge.json&quot;).read_text())
+            plan[&quot;new_vi&quot;] = True
+            plan[&quot;save&quot;] = False
+            await call(&quot;lv_build_graph&quot;, {&quot;plan&quot;: plan})
+            result = await call(&quot;lv_run_and_read&quot;, {
+                &quot;vi_path&quot;: plan[&quot;vi_path&quot;],
+                &quot;inputs&quot;: {&quot;x&quot;: 12.5, &quot;gain&quot;: 2, &quot;offset&quot;: 5},
+                &quot;outputs&quot;: [&quot;y&quot;]})
+            assert result[&quot;outputs&quot;][&quot;y&quot;] == 30, result
+            print(&quot;PASS: MCP calibration = 30&quot;, flush=True)
+
+            if &quot;--protocol-only&quot; in sys.argv:
+                print(&quot;MCP_TEST_SUCCESS&quot;)
+                return
+            t = next(tool for tool in tools if tool.name == &quot;lv_status&quot;)
+            schemas = [{&quot;type&quot;: &quot;function&quot;, &quot;function&quot;: {
+                &quot;name&quot;: t.name, &quot;description&quot;: t.description,
+                &quot;parameters&quot;: t.inputSchema}}]
+            messages = [{&quot;role&quot;: &quot;user&quot;, &quot;content&quot;:
+                &quot;Call lv_status now. Use the actual tool result, not a guess.&quot;}]
+            reply = await asyncio.to_thread(chat, messages, schemas)
+            calls = reply.get(&quot;tool_calls&quot;) or []
+            assert calls, &quot;FAIL: model did not request a tool call&quot;
+            messages.append(reply)
+            for item in calls:
+                fn = item[&quot;function&quot;]
+                assert fn[&quot;name&quot;] == &quot;lv_status&quot;, fn
+                args = fn.get(&quot;arguments&quot;, {})
+                if isinstance(args, str):
+                    args = json.loads(args)
+                data = await call(&quot;lv_status&quot;, args)
+                messages.append({&quot;role&quot;: &quot;tool&quot;, &quot;tool_name&quot;: &quot;lv_status&quot;,
+                                 &quot;content&quot;: json.dumps(data)})
+            final = await asyncio.to_thread(chat, messages)
+            REPORT.write_text(json.dumps({&quot;model&quot;: MODEL, &quot;protocol&quot;: True,
+                &quot;calibration_output&quot;: 30, &quot;model_tool_call&quot;: True,
+                &quot;model_reply&quot;: final.get(&quot;content&quot;, &quot;&quot;)}, indent=2))
+            print(&quot;AI_MCP_TEST_SUCCESS&quot;, flush=True)
+
+if __name__ == &quot;__main__&quot;:
+    asyncio.run(main())
+PY
+python -m py_compile mcp_check.py</code></pre></div><p class="check"><strong>Check:</strong> No Python syntax errors.</p><label class="done-label"><input type="checkbox" data-step="10">Verified on my PC</label></article><article id="step-11"><div class="heading"><span class="number">11</span><div><h2>Verify MCP and AI integration</h2><span class="sub">Ubuntu · Bash</span></div></div><p>Run the protocol test first, then the full local-model test. If either fails, stop and inspect the error; a text-only AI answer is not a pass.</p><div class="terminal"><div class="bar"><span class="sub">Ubuntu · Bash</span><button type="button" class="copy" aria-label="Copy Verify MCP and AI integration commands">Copy</button></div><pre><code>cd ~/AI-Workspace/LabVIEW-OmniBridge
+source .venv/bin/activate
+python mcp_check.py --protocol-only &amp;&amp; \
+  python mcp_check.py &amp;&amp; \
+  cat mcp-report.json</code></pre></div><p class="check"><strong>Check:</strong> MCP_TEST_SUCCESS, followed by AI_MCP_TEST_SUCCESS. Report: protocol=true, model_tool_call=true, calibration_output=30.</p><label class="done-label"><input type="checkbox" data-step="11">Verified on my PC</label></article><article id="step-12"><div class="heading"><span class="number">12</span><div><h2>Open Browser Studio</h2><span class="sub">Ubuntu · Bash</span></div></div><p>Keep the server terminal open. Open the Browser Studio link below in Windows. All operations use the offline simulator.</p><div class="terminal"><div class="bar"><span class="sub">Ubuntu · Bash</span><button type="button" class="copy" aria-label="Copy Open Browser Studio commands">Copy</button></div><pre><code>cd ~/AI-Workspace/LabVIEW-OmniBridge
+source .venv/bin/activate
+lvbridge serve --mode unified --backend simulator --host 127.0.0.1 --port 37900</code></pre></div><p class="check"><strong>Check:</strong> Browser Studio loads at http://localhost:37900/studio.</p><label class="done-label"><input type="checkbox" data-step="12">Verified on my PC</label></article><article id="step-13"><div class="heading"><span class="number">13</span><div><h2>Check the simulator server</h2><span class="sub">Ubuntu · Bash · New terminal</span></div></div><p>Leave the previous server running.</p><div class="terminal"><div class="bar"><span class="sub">Ubuntu · Bash · New terminal</span><button type="button" class="copy" aria-label="Copy Check the simulator server commands">Copy</button></div><pre><code>curl -fsS http://127.0.0.1:37900/health | jq</code></pre></div><p class="check"><strong>Check:</strong> A JSON health response with ok=true.</p><label class="done-label"><input type="checkbox" data-step="13">Verified on my PC</label></article><article id="step-14"><div class="heading"><span class="number">14</span><div><h2>Restart the workspace</h2><span class="sub">Ubuntu · Bash</span></div></div><p>Use this block after restarting Windows and opening Ubuntu. To start the visual studio, repeat step 12.</p><div class="terminal"><div class="bar"><span class="sub">Ubuntu · Bash</span><button type="button" class="copy" aria-label="Copy Restart the workspace commands">Copy</button></div><pre><code>sudo systemctl start ollama
+cd ~/AI-Workspace/LabVIEW-OmniBridge
+source .venv/bin/activate
+python mcp_check.py</code></pre></div><p class="check"><strong>Check:</strong> AI_MCP_TEST_SUCCESS.</p><label class="done-label"><input type="checkbox" data-step="14">Verified on my PC</label></article><div class="note"><h2>Optional: Claude Code</h2><p>The local model and MCP tests above do not require a Claude account. Eligible adult users can follow the official <a href="https://code.claude.com/docs/en/setup">Claude Code setup</a> and <a href="https://docs.ollama.com/integrations/claude-code">Ollama integration</a> documentation. In the MCP configuration, the simulator executable is <code>~/AI-Workspace/LabVIEW-OmniBridge/.venv/bin/lvbridge</code> with arguments <code>serve --mode mcp-stdio --backend simulator</code>.</p></div><div class="note"><h2>Alternative model</h2><p>If MiMo fails to request the MCP tool or is slow, try Qwen 3.5 9B with the same test. It is an alternative, not a required second download.</p><div class="terminal"><div class="bar"><span class="sub">Ubuntu · Bash</span><button type="button" class="copy" aria-label="Copy alternative model commands">Copy</button></div><pre><code>ollama pull qwen3.5:9b
+cd ~/AI-Workspace/LabVIEW-OmniBridge
+source .venv/bin/activate
+LOCAL_MODEL=qwen3.5:9b python mcp_check.py</code></pre></div><p class="check">Check: AI_MCP_TEST_SUCCESS.</p></div><div class="note"><h2>Browser Studio</h2><p><a href="http://localhost:37900/studio">Open local simulator</a> after step 12. WSL uses the simulator; native NI LabVIEW GUI and ActiveX require separate Windows-side verification. Do not connect the test to physical equipment.</p></div><footer>References · Model availability checked 16 Dec 2026<br><a href="https://learn.microsoft.com/en-us/windows/wsl/install">WSL</a><a href="https://ollama.com/library/mimo-v2.6:9b">MiMo V2.6</a><a href="https://ollama.com/library/qwen3.5:9b">Qwen 3.5</a><a href="https://github.com/dileep12072024-sudo/LabVIEW-OmniBridge">OmniBridge</a></footer></section></div></main><div class="toast" id="toast" role="status"></div><script>
+const boxes=[...document.querySelectorAll('[data-step]')],links=[...document.querySelectorAll('.toc a')],key='rtx4070-omnibridge-progress-v1';let state={};try{state=JSON.parse(localStorage.getItem(key)||'{}')||{}}catch{}function update(){const n=boxes.filter(b=>b.checked).length,p=Math.round(n/boxes.length*100);document.querySelector('#progress').textContent=n+' of '+boxes.length+' verified';document.querySelector('.meter i').style.width=p+'%';document.querySelector('.meter').setAttribute('aria-valuenow',p);boxes.forEach((b,i)=>{state[b.dataset.step]=b.checked;links[i].classList.toggle('done',b.checked)});try{localStorage.setItem(key,JSON.stringify(state))}catch{}}boxes.forEach(b=>{b.checked=!!state[b.dataset.step];b.addEventListener('change',update)});document.querySelector('#reset').onclick=()=>{if(confirm('Reset setup progress?')){boxes.forEach(b=>b.checked=false);update()}};let timer;function toast(t){const e=document.querySelector('#toast');e.textContent=t;e.classList.add('show');clearTimeout(timer);timer=setTimeout(()=>e.classList.remove('show'),1800)}document.querySelectorAll('.copy').forEach(b=>b.addEventListener('click',async()=>{const code=b.closest('.terminal').querySelector('pre code').textContent;try{try{if(!navigator.clipboard)throw Error();await navigator.clipboard.writeText(code)}catch{const a=document.createElement('textarea');a.value=code;a.style.position='fixed';a.style.left='-9999px';document.body.append(a);a.select();const ok=document.execCommand('copy');a.remove();if(!ok)throw Error()}b.textContent='Copied';toast('Command copied');setTimeout(()=>b.textContent='Copy',1500)}catch{toast('Select the command and copy manually')}}));update();</script></body></html>
