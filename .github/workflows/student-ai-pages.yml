@@ -58,7 +58,7 @@ jobs:
       - name: Prepare site
         run: |
           mkdir -p public/student-ai
-          cp student-ai/index.html student-ai/mcp_check.py student-ai/kaggle_job.py public/student-ai/
+          cp student-ai/index.html student-ai/mcp_check.py student-ai/kaggle_job.py student-ai/rtx4070.html public/student-ai/
           cp student-ai/index.html public/index.html
           touch public/.nojekyll
       - uses: actions/upload-pages-artifact@v3
