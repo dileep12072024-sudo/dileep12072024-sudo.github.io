@@ -7,7 +7,10 @@ import urllib.request
 from pathlib import Path
 
 BASE = "https://raw.githubusercontent.com/dileep12072024-sudo/dileep12072024-sudo.github.io/main/student-ai/"
+MODEL = "qwen3.5:9b"
+CONTEXT = 4096
 work = Path("/kaggle/working")
+(work / "mcp-report.json").unlink(missing_ok=True)
 temp = Path("/tmp/student-ai")
 temp.mkdir(exist_ok=True)
 def run(*args, **kw):
@@ -35,10 +38,10 @@ try:
             time.sleep(2)
     else:
         raise RuntimeError("Ollama did not start")
-    run("ollama", "pull", "deepseek-r1:8b", timeout=3600)
+    run("ollama", "pull", MODEL, timeout=3600)
     helper = temp / "mcp_check.py"
     urllib.request.urlretrieve(BASE + "mcp_check.py", helper)
-    run(python, str(helper), "--report", str(work / "mcp-report.json"), timeout=1800)
+    run(python, str(helper), "--model", MODEL, "--context", str(CONTEXT), "--report", str(work / "mcp-report.json"), timeout=1800)
     run("ollama", "ps")
 finally:
     server.terminate()
