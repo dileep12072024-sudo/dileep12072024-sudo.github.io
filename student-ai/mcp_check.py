@@ -9,12 +9,13 @@ from pathlib import Path
 from mcp import ClientSession, StdioServerParameters
 from mcp.client.stdio import stdio_client
 
-MODEL = "deepseek-r1:8b"
+MODEL = "qwen3.5:9b"
+CONTEXT = 4096
 URL = "http://127.0.0.1:11434/api/chat"
 
 def chat(messages, tools=None):
     payload = {"model": MODEL, "messages": messages, "stream": False,
-               "options": {"num_ctx": 8192, "temperature": 0}}
+               "options": {"num_ctx": CONTEXT, "temperature": 0}}
     if tools is not None:
         payload["tools"] = tools
     req = urllib.request.Request(URL, data=json.dumps(payload).encode(),
@@ -23,10 +24,15 @@ def chat(messages, tools=None):
         return json.load(res)["message"]
 
 async def main():
+    global MODEL, CONTEXT
     parser = argparse.ArgumentParser()
     parser.add_argument("--protocol-only", action="store_true")
     parser.add_argument("--report", default="mcp-report.json")
+    parser.add_argument("--model", default=MODEL)
+    parser.add_argument("--context", type=int, choices=[2048, 4096, 8192], default=4096)
     args = parser.parse_args()
+    MODEL, CONTEXT = args.model, args.context
+    Path(args.report).unlink(missing_ok=True)
     path = Path(sys.executable).parent / "lvbridge"
     report = {"protocol": False, "model_tool_call": False}
     params = StdioServerParameters(command=str(path), args=[
@@ -86,7 +92,7 @@ async def main():
                 final = await asyncio.to_thread(chat, messages)
                 report.update(model_tool_call=True, model=MODEL,
                               model_reply=final.get("content",""))
-                print("PASS: DeepSeek invoked MCP", flush=True)
+                print("PASS: Selected model invoked MCP", flush=True)
     Path(args.report).write_text(json.dumps(report, indent=2))
     print("MCP_TEST_SUCCESS" if args.protocol_only else "AI_MCP_TEST_SUCCESS")
 
