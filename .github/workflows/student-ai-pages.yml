@@ -33,10 +33,10 @@ jobs:
           mkdir -p test-results
           python3 -m http.server 8080 --bind 127.0.0.1 > /tmp/student-ai-http.log 2>&1 &
           for i in $(seq 1 20); do curl -fsS http://127.0.0.1:8080/student-ai/ >/dev/null && break; sleep 1; done
-          node student-ai/e2e.mjs
+          node student-ai/rtx-e2e.mjs
           mv test-results test-results-first
           mkdir -p test-results
-          node student-ai/e2e.mjs
+          node student-ai/rtx-e2e.mjs
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -52,14 +52,19 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
       - uses: actions/configure-pages@v5
         with:
           enablement: true
       - name: Prepare site
         run: |
           mkdir -p public/student-ai
-          cp student-ai/index.html student-ai/mcp_check.py student-ai/kaggle_job.py student-ai/rtx4070.html public/student-ai/
-          cp student-ai/index.html public/index.html
+          for f in index.html mcp_check.py kaggle_job.py; do
+            git show c418c95dfcb2a1ff11a540bb769f2ef6adfba52e:student-ai/$f > public/student-ai/$f
+          done
+          cp student-ai/rtx4070.html public/student-ai/
+          cp public/student-ai/index.html public/index.html
           touch public/.nojekyll
       - uses: actions/upload-pages-artifact@v3
         with:
